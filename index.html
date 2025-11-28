@@ -59,15 +59,17 @@
         .cp-text-bold { font-weight: bold; }
         .cp-uppercase { text-transform: uppercase; }
 
-        .cp-university { font-size: 18pt; line-height: 1.2; margin-top: 25px; margin-bottom: 10px; letter-spacing: 0.5px; }
-        .cp-logo { width: 140px; margin-bottom: 35px; }
-        .cp-academic { font-size: 14pt; margin-bottom: 35px; }
-        .cp-faculty { font-size: 14pt; line-height: 1.4; margin-bottom: 50px; }
-        .cp-assignment { font-size: 14pt; line-height: 2.0; margin-bottom: 20px; }
+        /* Updated Typography based on new format requirements */
+        .cp-university { font-size: 18pt; line-height: 1.2; margin-top: 10px; margin-bottom: 20px; letter-spacing: 0.5px; }
+        .cp-logo { width: 140px; margin-bottom: 20px; }
+        
+        .cp-section-block { margin-bottom: 25px; font-size: 14pt; line-height: 1.4; }
+        .cp-faculty { margin-bottom: 25px; }
+        .cp-assignment { margin-bottom: 20px; }
         .cp-by { font-size: 12pt; margin: 15px 0; }
-        .cp-group { font-size: 14pt; line-height: 1.8; margin-bottom: 40px; }
-        .cp-degree { font-size: 14pt; line-height: 1.5; margin-bottom: 50px; }
-        .cp-lecturer { font-size: 14pt; line-height: 1.4; margin-bottom: 50px; }
+        .cp-identity { margin-bottom: 25px; }
+        .cp-degree { margin-bottom: 30px; }
+        .cp-lecturer { margin-bottom: 30px; }
         .cp-date { font-size: 14pt; margin-top: auto; margin-bottom: 10px; }
 
         /* Loader Animation */
@@ -84,23 +86,19 @@
         /* Mobile specific adjustments */
         @media (max-width: 800px) {
             .cover-page-wrapper {
-                overflow: hidden;
-                height: 500px; /* Limit height on mobile */
+                padding-bottom: 50px;
             }
         }
         
-        /* Utility classes for toggling views */
         .hidden { display: none !important; }
         .grayscale { filter: grayscale(100%); opacity: 0.5; pointer-events: none; }
-        
-        /* Superscript alignment */
         sup { vertical-align: super; font-size: smaller; }
     </style>
 </head>
-<body class="bg-gray-800 text-white min-h-screen font-sans flex flex-col md:flex-row h-screen overflow-hidden relative">
+<body class="bg-gray-800 text-white min-h-screen font-sans flex flex-col md:flex-row md:h-screen md:overflow-hidden relative">
 
-    <!-- WELCOME MODAL (Overlay) -->
-    <div id="welcome-modal" class="absolute inset-0 z-50 bg-gray-900 flex flex-col items-center justify-center p-4">
+    <!-- WELCOME MODAL -->
+    <div id="welcome-modal" class="absolute inset-0 z-50 bg-gray-900 flex flex-col items-center justify-center p-4 fixed">
         <div class="max-w-md w-full bg-gray-800 p-8 rounded-xl shadow-2xl border border-gray-700 text-center">
             <div class="mb-6">
                  <img src="https://ciltinternational.org/wp-content/uploads/2023/06/GCTU-Logo.jpg" alt="Logo" class="h-20 mx-auto mb-4 rounded-lg bg-white p-1">
@@ -121,56 +119,69 @@
         </div>
     </div>
 
-    <!-- LEFT PANEL: Controls (Form) -->
-    <div id="main-ui" class="w-full md:w-1/3 bg-gray-900 p-6 overflow-y-auto border-r border-gray-700 z-10 shadow-2xl flex flex-col hidden">
+    <!-- LEFT PANEL: Controls -->
+    <div id="main-ui" class="w-full md:w-1/3 bg-gray-900 p-6 md:overflow-y-auto border-b md:border-b-0 md:border-r border-gray-700 z-10 shadow-2xl flex flex-col hidden">
         <div class="flex justify-between items-center mb-6">
             <h1 class="text-xl font-bold text-blue-400 flex items-center gap-2">
                 <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14.5 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7.5L14.5 2z"/><polyline points="14 2 14 8 20 8"/></svg>
                 <span id="form-title">Assignment Details</span>
             </h1>
-            <!-- Updated Switch Button -->
             <button id="btn-switch-mode" onclick="toggleMode()" class="text-xs text-gray-500 hover:text-white underline">Switch Type</button>
         </div>
 
-        <!-- FORM -->
         <div class="space-y-4 flex-1">
             <div class="grid grid-cols-2 gap-2">
                 <div>
                     <label class="block text-xs font-medium text-gray-400 mb-1">Course ID</label>
-                    <input type="text" id="input-course-id" placeholder="e.g. IT - 313" required class="w-full bg-gray-800 border border-gray-700 rounded p-2 text-sm focus:border-blue-500 outline-none transition" />
+                    <input type="text" id="input-course-id" placeholder="e.g. IT 301" required class="w-full bg-gray-800 border border-gray-700 rounded p-2 text-sm focus:border-blue-500 outline-none transition" />
                 </div>
                 <div>
                     <label class="block text-xs font-medium text-gray-400 mb-1">Course Title</label>
-                    <input type="text" id="input-course-title" placeholder="e.g. Database II" required class="w-full bg-gray-800 border border-gray-700 rounded p-2 text-sm focus:border-blue-500 outline-none transition" />
+                    <input type="text" id="input-course-title" placeholder="e.g. VISUAL BASIC PROGRAMMING" required class="w-full bg-gray-800 border border-gray-700 rounded p-2 text-sm focus:border-blue-500 outline-none transition" />
                 </div>
             </div>
 
             <div>
-                <label class="block text-xs font-medium text-gray-400 mb-1">Assignment Number (Integer)</label>
-                <!-- pattern="\d+" enforces digits only, type="text" prevents float entry via arrows sometimes better than number in some browsers for strictly enforcing no decimals manually -->
-                <input type="text" inputmode="numeric" pattern="\d+" id="input-assignment-num" placeholder="e.g. 3" required class="w-full bg-gray-800 border border-gray-700 rounded p-2 text-sm focus:border-blue-500 outline-none transition" />
+                <label class="block text-xs font-medium text-gray-400 mb-1">Assignment Number (e.g. ONE)</label>
+                <input type="text" id="input-assignment-num" placeholder="e.g. ONE" required class="w-full bg-gray-800 border border-gray-700 rounded p-2 text-sm focus:border-blue-500 outline-none transition" />
+            </div>
+
+            <div>
+                <label class="block text-xs font-medium text-gray-400 mb-1">Assignment Topic</label>
+                <input type="text" id="input-assignment-topic" placeholder="e.g. PSEUDOCODE AND DATA FLOW DIAGRAM" class="w-full bg-gray-800 border border-gray-700 rounded p-2 text-sm focus:border-blue-500 outline-none transition" />
             </div>
 
             <!-- DYNAMIC FIELDS -->
             <div id="field-group-container" class="hidden">
                 <label class="block text-xs font-medium text-gray-400 mb-1">Group Number/Name</label>
-                <input type="text" id="input-group-num" placeholder="e.g. Group 6" class="w-full bg-gray-800 border border-gray-700 rounded p-2 text-sm focus:border-blue-500 outline-none transition" />
+                <input type="text" id="input-group-num" placeholder="e.g. GROUP 6" class="w-full bg-gray-800 border border-gray-700 rounded p-2 text-sm focus:border-blue-500 outline-none transition" />
             </div>
 
             <div id="field-personal-container" class="hidden space-y-4">
                 <div>
                     <label class="block text-xs font-medium text-gray-400 mb-1">Student Full Name</label>
-                    <input type="text" id="input-student-name" placeholder="e.g. John Doe" class="w-full bg-gray-800 border border-gray-700 rounded p-2 text-sm focus:border-blue-500 outline-none transition" />
+                    <input type="text" id="input-student-name" placeholder="e.g. JOHN DOE" class="w-full bg-gray-800 border border-gray-700 rounded p-2 text-sm focus:border-blue-500 outline-none transition" />
                 </div>
                 <div>
-                    <label class="block text-xs font-medium text-gray-400 mb-1">Index Number (Integer)</label>
-                    <input type="text" inputmode="numeric" pattern="\d+" id="input-index-num" placeholder="e.g. 04091990" class="w-full bg-gray-800 border border-gray-700 rounded p-2 text-sm focus:border-blue-500 outline-none transition" />
+                    <label class="block text-xs font-medium text-gray-400 mb-1">Index Number (Digits only)</label>
+                    <input type="text" inputmode="numeric" pattern="\d+" id="input-index-num" placeholder="e.g. 0123456789" class="w-full bg-gray-800 border border-gray-700 rounded p-2 text-sm focus:border-blue-500 outline-none transition" />
+                </div>
+            </div>
+
+            <div class="grid grid-cols-2 gap-2">
+                <div>
+                    <label class="block text-xs font-medium text-gray-400 mb-1">Level</label>
+                    <input type="text" id="input-level" placeholder="e.g. 300" required class="w-full bg-gray-800 border border-gray-700 rounded p-2 text-sm focus:border-blue-500 outline-none transition" />
+                </div>
+                <div>
+                    <label class="block text-xs font-medium text-gray-400 mb-1">Group Letter/Num</label>
+                    <input type="text" id="input-group-letter" placeholder="e.g. C" required class="w-full bg-gray-800 border border-gray-700 rounded p-2 text-sm focus:border-blue-500 outline-none transition" />
                 </div>
             </div>
 
             <div>
                 <label class="block text-xs font-medium text-gray-400 mb-1">Lecturer's Name</label>
-                <input type="text" id="input-lecturer" placeholder="e.g. Dr. Mensah" required class="w-full bg-gray-800 border border-gray-700 rounded p-2 text-sm focus:border-blue-500 outline-none transition" />
+                <input type="text" id="input-lecturer" placeholder="e.g. DR. FORGOR LEMPOGO" required class="w-full bg-gray-800 border border-gray-700 rounded p-2 text-sm focus:border-blue-500 outline-none transition" />
             </div>
             
             <div>
@@ -178,7 +189,6 @@
                 <input type="date" id="input-date" required class="w-full bg-gray-800 border border-gray-700 rounded p-2 text-sm focus:border-blue-500 outline-none transition" />
             </div>
 
-            <!-- PDF Upload -->
             <div class="bg-gray-800 p-3 rounded border border-gray-600 mt-6">
                 <label class="block text-xs font-bold text-white mb-2">Upload Your Assignment (PDF)</label>
                 <input type="file" id="input-file" accept="application/pdf" required class="w-full text-xs text-gray-400 file:mr-2 file:py-1 file:px-2 file:rounded file:border-0 file:text-xs file:font-semibold file:bg-blue-600 file:text-white hover:file:bg-blue-700"/>
@@ -192,18 +202,13 @@
         </div>
     </div>
 
-    <!-- RIGHT PANEL: Live Preview -->
-    <div id="preview-panel" class="flex-1 bg-gray-200 overflow-auto flex justify-center items-start pt-10 pb-10 relative hidden">
+    <!-- RIGHT PANEL: Preview -->
+    <div id="preview-panel" class="w-full md:flex-1 bg-gray-200 md:overflow-auto flex justify-center items-start pt-10 pb-10 relative hidden">
         <div class="cover-page-wrapper">
             <div id="cover-page-container" class="cover-page-container">
-                <!-- University Name -->
-                <div class="cp-university cp-text-bold cp-uppercase">
-                    Ghana Communication Technology University
-                </div>
-
+                
                 <!-- Logo -->
                 <div class="cp-logo">
-                    <!-- Pointing to your R2 bucket image -->
                     <img 
                         id="display-logo-img"
                         src="https://assign.thenoob.workers.dev/gtu.jpg" 
@@ -213,21 +218,25 @@
                     />
                 </div>
 
-                <!-- Academic Year -->
-                <div class="cp-academic cp-text-bold cp-uppercase">
-                    Academic Year - 2025/2026
+                <!-- University Name -->
+                <div class="cp-university cp-text-bold cp-uppercase">
+                    GHANA COMMUNICATION TECHNOLOGY UNIVERSITY
                 </div>
 
-                <!-- Faculty -->
-                <div class="cp-faculty cp-text-bold cp-uppercase">
-                    <div>Faculty of Computing and Information Systems</div>
-                    <div>Department of Information Technology</div>
+                <!-- Faculty & Dept -->
+                <div class="cp-faculty cp-text-bold cp-uppercase cp-section-block">
+                    <div>FACULTY OF</div>
+                    <div>COMPUTING AND INFORMATION SYSTEMS</div>
+                    <div class="mt-4">DEPARTMENT</div>
+                    <div>OF INFORMATION TECHNOLOGY</div>
                 </div>
 
                 <!-- Course & Assignment -->
-                <div class="cp-assignment cp-text-bold cp-uppercase">
-                    <div><span id="display-course-id">IT - 313</span>: <span id="display-course-title">Database II</span></div>
-                    <div class="mt-4"><span id="display-assignment-title">GROUP ASSIGNMENT</span> <span id="display-assignment-num">3</span></div>
+                <div class="cp-assignment cp-text-bold cp-uppercase cp-section-block">
+                    <div><span id="display-course-id">IT 301</span>: <span id="display-course-title">VISUAL BASIC PROGRAMMING</span></div>
+                    <div class="mt-4"><span id="display-assignment-title">ASSIGNMENT</span></div>
+                    <div><span id="display-assignment-num">ONE</span></div>
+                    <div class="mt-2"><span id="display-assignment-topic">PSEUDOCODE AND DATA FLOW DIAGRAM</span></div>
                 </div>
 
                 <!-- BY -->
@@ -235,20 +244,25 @@
                     BY
                 </div>
 
-                <!-- Group Info OR Personal Info -->
-                <div class="cp-group cp-text-bold cp-uppercase">
-                    <div id="display-identity-block">Group 6</div>
+                <!-- Identity Block -->
+                <div class="cp-identity cp-text-bold cp-uppercase cp-section-block">
+                    <div id="display-identity-block">
+                        JOHN DOE<br>
+                        (ID:0123456789)
+                    </div>
                 </div>
 
                 <!-- Degree Info -->
-                <div class="cp-degree cp-text-bold cp-uppercase">
-                    <div>BSc. Information Technology</div>
-                    <div>Level 300 - Group C</div>
+                <div class="cp-degree cp-text-bold cp-uppercase cp-section-block">
+                    <div>BSc.</div>
+                    <div>INFORMATION TECHNOLOGY</div>
+                    <div class="mt-2">LEVEL <span id="display-level">300</span> -</div>
+                    <div>GROUP (<span id="display-group-letter">C</span>)</div>
                 </div>
 
                 <!-- Lecturer -->
-                <div class="cp-lecturer cp-uppercase">
-                    <div class="cp-text-bold" id="display-lecturer">Dr. Mensah</div>
+                <div class="cp-lecturer cp-text-bold cp-uppercase cp-section-block">
+                    <div id="display-lecturer">DR. FORGOR LEMPOGO</div>
                     <div style="font-weight: normal">(LECTURER)</div>
                 </div>
 
@@ -261,7 +275,7 @@
     </div>
 
     <!-- PROGRESS OVERLAY -->
-    <div id="progress-overlay" class="absolute inset-0 z-50 bg-black/80 flex flex-col items-center justify-center hidden">
+    <div id="progress-overlay" class="fixed inset-0 z-50 bg-black/80 flex flex-col items-center justify-center hidden">
         <div class="bg-gray-800 p-8 rounded-xl shadow-2xl text-center max-w-sm w-full">
             <div id="progress-loading">
                 <div class="loader mx-auto mb-4"></div>
@@ -302,17 +316,20 @@
             progressLoading: document.getElementById('progress-loading'),
             progressSuccess: document.getElementById('progress-success'),
             linkDownload: document.getElementById('link-download'),
-            switchBtn: document.getElementById('btn-switch-mode') // Added switch button
+            switchBtn: document.getElementById('btn-switch-mode')
         };
 
         const inputs = {
             assignNum: document.getElementById('input-assignment-num'),
+            assignTopic: document.getElementById('input-assignment-topic'),
             groupNum: document.getElementById('input-group-num'),
             studentName: document.getElementById('input-student-name'),
             indexNum: document.getElementById('input-index-num'),
             lecturer: document.getElementById('input-lecturer'),
             courseId: document.getElementById('input-course-id'),
             courseTitle: document.getElementById('input-course-title'),
+            level: document.getElementById('input-level'),
+            groupLetter: document.getElementById('input-group-letter'),
             date: document.getElementById('input-date'),
             file: document.getElementById('input-file'),
         };
@@ -320,14 +337,31 @@
         const displays = {
             assignTitle: document.getElementById('display-assignment-title'),
             assignNum: document.getElementById('display-assignment-num'),
+            assignTopic: document.getElementById('display-assignment-topic'),
             identityBlock: document.getElementById('display-identity-block'),
             lecturer: document.getElementById('display-lecturer'),
             courseId: document.getElementById('display-course-id'),
             courseTitle: document.getElementById('display-course-title'),
+            level: document.getElementById('display-level'),
+            groupLetter: document.getElementById('display-group-letter'),
             date: document.getElementById('display-date'),
         };
 
         const container = document.getElementById('cover-page-container');
+
+        // --- Defaults for Preview ---
+        const defaults = {
+            courseId: "IT 301",
+            courseTitle: "VISUAL BASIC PROGRAMMING",
+            assignNum: "ONE",
+            assignTopic: "PSEUDOCODE AND DATA FLOW DIAGRAM",
+            level: "300",
+            groupLetter: "C",
+            lecturer: "DR. FORGOR LEMPOGO",
+            groupNum: "GROUP 6",
+            studentName: "JOHN DOE",
+            indexNum: "0123456789"
+        };
 
         // --- Initialization ---
         function startApp(mode) {
@@ -336,91 +370,93 @@
             ui.mainUi.classList.remove('hidden');
             ui.previewPanel.classList.remove('hidden');
 
-            // Configure Form & Preview based on mode
+            // Initialize Preview with defaults
+            displays.courseId.innerText = defaults.courseId;
+            displays.courseTitle.innerText = defaults.courseTitle;
+            displays.assignNum.innerText = defaults.assignNum;
+            displays.assignTopic.innerText = defaults.assignTopic;
+            displays.level.innerText = defaults.level;
+            displays.groupLetter.innerText = defaults.groupLetter;
+            displays.lecturer.innerText = defaults.lecturer;
+
             if (mode === 'group') {
                 ui.fieldGroup.classList.remove('hidden');
                 ui.fieldPersonal.classList.add('hidden');
                 displays.assignTitle.innerText = "GROUP ASSIGNMENT";
-                ui.switchBtn.innerText = "Switch to Personal Assignment"; // Update button text
-                
-                // Set default or existing value
-                displays.identityBlock.innerText = inputs.groupNum.value || "Group 6";
+                ui.switchBtn.innerText = "Switch to Personal Assignment";
+                displays.identityBlock.innerText = defaults.groupNum;
                 
             } else {
                 ui.fieldGroup.classList.add('hidden');
                 ui.fieldPersonal.classList.remove('hidden');
-                displays.assignTitle.innerText = "ASSIGNMENT"; // "GROUP" taken off
-                ui.switchBtn.innerText = "Switch to Group Assignment"; // Update button text
-                
-                // Set default or existing value
-                const name = inputs.studentName.value || "John Doe";
-                const index = inputs.indexNum.value || "04091990";
-                displays.identityBlock.innerHTML = `${name}<br>${index}`;
+                displays.assignTitle.innerText = "ASSIGNMENT";
+                ui.switchBtn.innerText = "Switch to Group Assignment";
+                updatePersonalIdentity(true);
             }
             
-            // Trigger scale calculation
             setTimeout(scalePreview, 100);
         }
 
-        // --- Logic: Toggle Mode ---
         function toggleMode() {
             const newMode = appMode === 'group' ? 'personal' : 'group';
             startApp(newMode);
         }
 
-        // --- Logic: Date Formatting with Superscript ---
         function getFormattedDate(dateInput) {
             const date = dateInput ? new Date(dateInput) : new Date();
             const day = date.getDate();
-            const month = date.toLocaleString('en-GB', { month: 'long' });
+            const month = date.toLocaleString('en-GB', { month: 'long' }).toUpperCase();
             const year = date.getFullYear();
 
-            // Determine suffix
             let suffix = 'th';
             if (day % 10 === 1 && day !== 11) suffix = 'st';
             else if (day % 10 === 2 && day !== 12) suffix = 'nd';
             else if (day % 10 === 3 && day !== 13) suffix = 'rd';
 
-            return `${day}<sup>${suffix}</sup> ${month}, ${year}`;
+            return `${day}<sup>${suffix}</sup> ${month} ${year}`;
         }
         
-        // Initial Date
-        displays.date.innerHTML = getFormattedDate();
+        // Initial date setup (if empty set today)
+        if (!inputs.date.value) {
+            inputs.date.valueAsDate = new Date();
+        }
+        displays.date.innerHTML = getFormattedDate(inputs.date.value);
 
-        // --- Logic: Input Binding ---
-        function bindInput(inputEl, callback) {
+        // --- Bindings ---
+        function bindInput(inputEl, displayEl, defaultVal) {
             inputEl.addEventListener('input', () => {
-                callback(inputEl.value);
+                displayEl.innerText = inputEl.value || defaultVal;
             });
         }
 
-        bindInput(inputs.courseId, (val) => displays.courseId.innerText = val || "IT - 313");
-        bindInput(inputs.courseTitle, (val) => displays.courseTitle.innerText = val || "Database II");
-        bindInput(inputs.assignNum, (val) => displays.assignNum.innerText = val || "3");
-        bindInput(inputs.lecturer, (val) => displays.lecturer.innerText = val || "Dr. Mensah");
+        bindInput(inputs.courseId, displays.courseId, defaults.courseId);
+        bindInput(inputs.courseTitle, displays.courseTitle, defaults.courseTitle);
+        bindInput(inputs.assignNum, displays.assignNum, defaults.assignNum);
+        bindInput(inputs.assignTopic, displays.assignTopic, defaults.assignTopic);
+        bindInput(inputs.lecturer, displays.lecturer, defaults.lecturer);
+        bindInput(inputs.level, displays.level, defaults.level);
+        bindInput(inputs.groupLetter, displays.groupLetter, defaults.groupLetter);
 
-        // Mode Specific Bindings
         inputs.groupNum.addEventListener('input', () => {
             if (appMode === 'group') {
-                displays.identityBlock.innerText = inputs.groupNum.value || "Group 6";
+                displays.identityBlock.innerText = inputs.groupNum.value || defaults.groupNum;
             }
         });
 
-        const updatePersonalIdentity = () => {
+        function updatePersonalIdentity(useDefaults = false) {
             if (appMode === 'personal') {
-                const name = inputs.studentName.value || "John Doe";
-                const index = inputs.indexNum.value || "04091990";
-                displays.identityBlock.innerHTML = `${name}<br>${index}`;
+                const name = useDefaults ? defaults.studentName : (inputs.studentName.value || defaults.studentName);
+                const index = useDefaults ? defaults.indexNum : (inputs.indexNum.value || defaults.indexNum);
+                displays.identityBlock.innerHTML = `${name}<br>(ID:${index})`;
             }
         };
-        inputs.studentName.addEventListener('input', updatePersonalIdentity);
-        inputs.indexNum.addEventListener('input', updatePersonalIdentity);
+        inputs.studentName.addEventListener('input', () => updatePersonalIdentity());
+        inputs.indexNum.addEventListener('input', () => updatePersonalIdentity());
 
         inputs.date.addEventListener('change', () => {
             displays.date.innerHTML = getFormattedDate(inputs.date.value);
         });
 
-        // --- Logic: Responsive Scaling ---
         function scalePreview() {
             const width = window.innerWidth;
             const panelWidth = width < 768 ? width : (width * 0.66);
@@ -434,7 +470,6 @@
         }
         window.addEventListener('resize', scalePreview);
 
-        // --- Logic: Reset ---
         function resetForm() {
             ui.progressOverlay.classList.add('hidden');
             ui.progressLoading.classList.remove('hidden');
@@ -442,25 +477,20 @@
             inputs.file.value = "";
         }
 
-        // --- Logic: Input Validation ---
         function validateInputs() {
             const errors = [];
-
-            // Helper for strings (non-empty)
             const isString = (val) => val && val.trim().length > 0;
-            // Helper for Strict Integer (Digits only, no dots, no floats)
             const isStrictInt = (val) => /^\d+$/.test(val);
 
-            // 1. Common Fields
             if (!isString(inputs.courseId.value)) errors.push("Course ID is required.");
             if (!isString(inputs.courseTitle.value)) errors.push("Course Title is required.");
             if (!isString(inputs.lecturer.value)) errors.push("Lecturer's Name is required.");
+            if (!isString(inputs.level.value)) errors.push("Level is required.");
+            if (!isString(inputs.groupLetter.value)) errors.push("Group Letter is required.");
             if (!inputs.date.value) errors.push("Submission Date is required.");
+            
+            if (!isString(inputs.assignNum.value)) errors.push("Assignment Number is required.");
 
-            // 2. Strict Integer Fields
-            if (!isStrictInt(inputs.assignNum.value)) errors.push("Assignment Number must be a valid integer (e.g., 3). No decimals allowed.");
-
-            // 3. Mode Specific
             if (appMode === 'group') {
                 if (!isString(inputs.groupNum.value)) errors.push("Group Number/Name is required.");
             } else {
@@ -468,53 +498,49 @@
                 if (!isStrictInt(inputs.indexNum.value)) errors.push("Index Number must be a valid integer (digits only).");
             }
 
-            // 4. File
             if (!inputs.file.files[0]) errors.push("Please upload a PDF file.");
 
             return errors;
         }
 
-        // --- Logic: Submission ---
         document.getElementById('btn-submit').addEventListener('click', async () => {
-            // Run Validation
             const validationErrors = validateInputs();
             if (validationErrors.length > 0) {
                 alert("Please fix the following errors:\n\n- " + validationErrors.join("\n- "));
                 return;
             }
 
-            // Show Progress Overlay
             ui.progressOverlay.classList.remove('hidden');
 
             try {
-                // 1. Snapshot HTML
+                const userPdfFile = inputs.file.files[0];
+                const userPdfBytes = await userPdfFile.arrayBuffer();
+
+                const headerBytes = new Uint8Array(userPdfBytes.slice(0, 5));
+                const headerString = String.fromCharCode(...headerBytes);
+                if (headerString !== '%PDF-') {
+                    throw new Error("The selected file is NOT a valid PDF.");
+                }
+
                 const canvas = await html2canvas(container, {
-                    scale: 4, 
+                    scale: 2, 
                     useCORS: true, 
                     backgroundColor: '#ffffff',
+                    // CRITICAL FIX: Ensure capture is always 100% A4 size, ignoring mobile preview scaling
                     onclone: (clonedDoc) => {
                         const clonedContainer = clonedDoc.getElementById('cover-page-container');
-                        // Reset scaling to ensure full resolution capture (A4 size)
                         clonedContainer.style.transform = 'scale(1)';
-                        clonedContainer.style.setProperty('--scale-factor', '1');
-                        clonedContainer.style.margin = '0';
-                        clonedContainer.style.marginBottom = '0';
+                        clonedContainer.style.margin = '0 auto';
                     }
                 });
                 const coverImageBytes = canvas.toDataURL('image/png');
 
-                // 2. Process PDF
                 const { PDFDocument } = PDFLib;
-                const userPdfFile = inputs.file.files[0];
-                const userPdfBytes = await userPdfFile.arrayBuffer();
                 const pdfDoc = await PDFDocument.load(userPdfBytes);
-
                 const mergedPdf = await PDFDocument.create();
-
                 const coverImage = await mergedPdf.embedPng(coverImageBytes);
-                // A4 (595.28 x 841.89)
-                const coverPage = mergedPdf.addPage([595.28, 841.89]);
                 
+                const coverPage = mergedPdf.addPage([595.28, 841.89]);
                 coverPage.drawImage(coverImage, {
                     x: 0,
                     y: 0,
@@ -522,25 +548,22 @@
                     height: 841.89,
                 });
 
-                // Copy pages
                 const userPages = await mergedPdf.copyPages(pdfDoc, pdfDoc.getPageIndices());
                 userPages.forEach((page) => mergedPdf.addPage(page));
 
                 const mergedPdfBytes = await mergedPdf.save();
                 const mergedPdfBlob = new Blob([mergedPdfBytes], { type: 'application/pdf' });
 
-                // 3. Upload
                 const response = await fetch(WORKER_URL, {
                     method: 'PUT',
                     headers: { 'Content-Type': 'application/pdf' },
                     body: mergedPdfBlob
                 });
 
-                if (!response.ok) throw new Error("Upload failed. Ensure the Worker URL is correct and supports CORS.");
+                if (!response.ok) throw new Error("Upload failed.");
 
                 const result = await response.json();
                 
-                // 4. Success State
                 ui.progressLoading.classList.add('hidden');
                 ui.progressSuccess.classList.remove('hidden');
                 ui.linkDownload.href = result.url;
