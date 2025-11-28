@@ -4,14 +4,14 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>GCTU Assignment Portal</title>
-
+    
     <!-- Tailwind CSS -->
     <script src="https://cdn.tailwindcss.com"></script>
-
+    
     <!-- PDF Libraries -->
     <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
     <script src="https://unpkg.com/pdf-lib@1.17.1/dist/pdf-lib.min.js"></script>
-
+    
     <!-- Icons -->
     <script src="https://unpkg.com/lucide@latest"></script>
 
@@ -26,7 +26,7 @@
             /* ISO 216 A4 Standard Dimensions */
             width: 210mm;
             height: 297mm;
-
+            
             /* Visual Styling */
             background-color: white;
             padding: 25.4mm; /* 1 inch standard margins */
@@ -38,12 +38,12 @@
             font-family: "Times New Roman", Times, serif;
             color: black;
             box-shadow: 0 0 15px rgba(0,0,0,0.1);
-
+            
             /* Scaling Logic */
             transform-origin: top center;
-            transform: scale(var(--scale-factor, 1));
+            transform: scale(var(--scale-factor, 1)); 
             margin-bottom: -100px; /* Compensate for whitespace caused by scaling */
-
+            
             /* Strict Size Enforcement */
             box-sizing: border-box; /* Ensures padding is included in the 210mm width */
             overflow: hidden; /* prevents content from bleeding off the A4 sheet */
@@ -88,11 +88,11 @@
                 height: 500px; /* Limit height on mobile */
             }
         }
-
+        
         /* Utility classes for toggling views */
         .hidden { display: none !important; }
         .grayscale { filter: grayscale(100%); opacity: 0.5; pointer-events: none; }
-
+        
         /* Superscript alignment */
         sup { vertical-align: super; font-size: smaller; }
     </style>
@@ -107,7 +107,7 @@
                  <h1 class="text-2xl font-bold text-white">GCTU Assignment Portal</h1>
                  <p class="text-gray-400 mt-2">Select your assignment type to begin</p>
             </div>
-
+            
             <div class="space-y-4">
                 <button onclick="startApp('personal')" class="w-full bg-blue-600 hover:bg-blue-700 text-white font-bold py-4 rounded-lg transition flex items-center justify-center gap-3">
                     <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
@@ -172,7 +172,7 @@
                 <label class="block text-xs font-medium text-gray-400 mb-1">Lecturer's Name</label>
                 <input type="text" id="input-lecturer" placeholder="e.g. Dr. Mensah" required class="w-full bg-gray-800 border border-gray-700 rounded p-2 text-sm focus:border-blue-500 outline-none transition" />
             </div>
-
+            
             <div>
                 <label class="block text-xs font-medium text-gray-400 mb-1">Submission Date</label>
                 <input type="date" id="input-date" required class="w-full bg-gray-800 border border-gray-700 rounded p-2 text-sm focus:border-blue-500 outline-none transition" />
@@ -204,10 +204,10 @@
                 <!-- Logo -->
                 <div class="cp-logo">
                     <!-- Pointing to your R2 bucket image -->
-                    <img
+                    <img 
                         id="display-logo-img"
-                        src="https://assign.thenoob.workers.dev/gtu.jpg"
-                        alt="GCTU Logo"
+                        src="https://assign.thenoob.workers.dev/gtu.jpg" 
+                        alt="GCTU Logo" 
                         style="width: 100%"
                         crossorigin="anonymous"
                     />
@@ -268,7 +268,7 @@
                 <h2 class="text-xl font-bold text-white">Processing...</h2>
                 <p class="text-gray-400 text-sm mt-2">Merging cover page & uploading...</p>
             </div>
-
+            
             <div id="progress-success" class="hidden">
                 <div class="bg-green-500 rounded-full w-12 h-12 flex items-center justify-center mx-auto mb-4">
                     <svg class="w-6 h-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path></svg>
@@ -342,22 +342,22 @@
                 ui.fieldPersonal.classList.add('hidden');
                 displays.assignTitle.innerText = "GROUP ASSIGNMENT";
                 ui.switchBtn.innerText = "Switch to Personal Assignment"; // Update button text
-
+                
                 // Set default or existing value
                 displays.identityBlock.innerText = inputs.groupNum.value || "Group 6";
-
+                
             } else {
                 ui.fieldGroup.classList.add('hidden');
                 ui.fieldPersonal.classList.remove('hidden');
                 displays.assignTitle.innerText = "ASSIGNMENT"; // "GROUP" taken off
                 ui.switchBtn.innerText = "Switch to Group Assignment"; // Update button text
-
+                
                 // Set default or existing value
                 const name = inputs.studentName.value || "John Doe";
                 const index = inputs.indexNum.value || "04091990";
                 displays.identityBlock.innerHTML = `${name}<br>${index}`;
             }
-
+            
             // Trigger scale calculation
             setTimeout(scalePreview, 100);
         }
@@ -383,7 +383,7 @@
 
             return `${day}<sup>${suffix}</sup> ${month}, ${year}`;
         }
-
+        
         // Initial Date
         displays.date.innerHTML = getFormattedDate();
 
@@ -424,11 +424,11 @@
         function scalePreview() {
             const width = window.innerWidth;
             const panelWidth = width < 768 ? width : (width * 0.66);
-            const targetWidth = 850;
-
+            const targetWidth = 850; 
+            
             let scale = 1;
             if (panelWidth < targetWidth) {
-                scale = (panelWidth - 40) / targetWidth;
+                scale = (panelWidth - 40) / targetWidth; 
             }
             container.style.setProperty('--scale-factor', scale);
         }
@@ -489,9 +489,17 @@
             try {
                 // 1. Snapshot HTML
                 const canvas = await html2canvas(container, {
-                    scale: 2,
-                    useCORS: true,
-                    backgroundColor: '#ffffff'
+                    scale: 4, 
+                    useCORS: true, 
+                    backgroundColor: '#ffffff',
+                    onclone: (clonedDoc) => {
+                        const clonedContainer = clonedDoc.getElementById('cover-page-container');
+                        // Reset scaling to ensure full resolution capture (A4 size)
+                        clonedContainer.style.transform = 'scale(1)';
+                        clonedContainer.style.setProperty('--scale-factor', '1');
+                        clonedContainer.style.margin = '0';
+                        clonedContainer.style.marginBottom = '0';
+                    }
                 });
                 const coverImageBytes = canvas.toDataURL('image/png');
 
@@ -506,7 +514,7 @@
                 const coverImage = await mergedPdf.embedPng(coverImageBytes);
                 // A4 (595.28 x 841.89)
                 const coverPage = mergedPdf.addPage([595.28, 841.89]);
-
+                
                 coverPage.drawImage(coverImage, {
                     x: 0,
                     y: 0,
@@ -531,7 +539,7 @@
                 if (!response.ok) throw new Error("Upload failed. Ensure the Worker URL is correct and supports CORS.");
 
                 const result = await response.json();
-
+                
                 // 4. Success State
                 ui.progressLoading.classList.add('hidden');
                 ui.progressSuccess.classList.remove('hidden');
